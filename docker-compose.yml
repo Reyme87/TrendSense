@@ -16,3 +16,13 @@ services:
         container_name: trendsense-redis
         ports:
         - "127.0.0.1:6379:6379"
+    frontend:
+        build:
+            context: ./TrendSense.Frontend/TrendSense.WebUI
+            dockerfile: Dockerfile
+        container_name: trendsense-frontend
+        ports:
+        - "5173:80"
+        depends_on:
+        - trendsense-api
+        restart: unless-stopped

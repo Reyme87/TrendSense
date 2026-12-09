@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   Star,
   Bell,
-  ChevronDown
 } from 'lucide-vue-next'
 
 import { useRouter } from 'vue-router'

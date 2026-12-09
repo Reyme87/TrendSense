@@ -22,6 +22,15 @@ RUN dotnet publish "TrendSense.WebApi.csproj" \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY certificates/Russian_Trusted_Root_CA.cer \
+    /usr/local/share/ca-certificates/russian_trusted_root_ca.crt
+
+RUN update-ca-certificates
+
 COPY --from=build /app/publish .
 
 ENTRYPOINT ["dotnet", "TrendSense.WebApi.dll"]
